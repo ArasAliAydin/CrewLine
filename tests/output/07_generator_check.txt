@@ -1,0 +1,33 @@
+== generate_seed.py with CL002 = 600 min
+wrote /tmp/tmp.06RLG7P9gX/seed600.sql flights 62 duties 253 assignments 354 certs 365 users 79
+Traceback (most recent call last):
+  File "/home/claude/lab3/tools/generate_seed.py", line 1026, in <module>
+    print("max 30-day hours per pilot (top 5):", sorted(worst.items(), key=lambda x: -x[1])[:5])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+generator exit code: 1
+load of 01, 01b and the variant seed: done (problems are listed above, if any)
++---------------+------------+-----------+--------------------+---------------------+-----------------+
+| flight_number | day        | block_min | req_first_officers | have_first_officers | is_fully_crewed |
++---------------+------------+-----------+--------------------+---------------------+-----------------+
+| CL001         | 2026-11-17 |       660 |                  2 |                   2 |               1 |
+| CL002         | 2026-11-19 |       600 |                  1 |                   1 |               1 |
+| CL001         | 2026-12-01 |       660 |                  2 |                   2 |               1 |
+| CL002         | 2026-12-03 |       600 |                  1 |                   1 |               1 |
+| CL001         | 2026-12-16 |       660 |                  2 |                   1 |               0 |
+| CL002         | 2026-12-18 |       600 |                  1 |                   1 |               0 |
++---------------+------------+-----------+--------------------+---------------------+-----------------+
++---------------------------------------------------+---+
+| check_name                                        | n |
++---------------------------------------------------+---+
+| over-crewed legs (any role)                       | 0 |
+| flown legs not exactly crewed                     | 0 |
+| rest failures (v_crew_rest_gaps)                  | 0 |
+| continuity breaks without an approved positioning | 0 |
++---------------------------------------------------+---+
++----------------+---------------+------------+-----+----------------------+
+| full_name      | flight_number | day        | dep | positioning_approved |
++----------------+---------------+------------+-----+----------------------+
+| Uğur Uysal     | CL1520        | 2026-11-30 | IST |                    1 |
+| Tolga Kılıç    | CL760         | 2026-12-17 | IST |                    1 |
++----------------+---------------+------------+-----+----------------------+

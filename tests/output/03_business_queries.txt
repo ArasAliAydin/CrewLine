@@ -1,0 +1,155 @@
++---------------+-----------------+---------------+----------------+-----------------+-----------------+------------------------+----------------------+------------------+-------------------+
+| exposure_rank | full_name       | crew_role     | home_base_code | flown_hours_60d | scheduled_hours | peak_rolling_30d_hours | peak_rolling_30d_min | min_headroom_min | br05_status       |
++---------------+-----------------+---------------+----------------+-----------------+-----------------+------------------------+----------------------+------------------+-------------------+
+|             1 | Hande Sezer     | CAPTAIN       | IST            |            95.0 |             0.0 |                   95.0 |                 5700 |              300 | AT RISK (>= 85 h) |
+|             2 | İrem Çetin      | FIRST_OFFICER | IST            |            26.2 |             6.4 |                   32.7 |                 1959 |             4041 | OK                |
+|             3 | Tolga Kılıç     | FIRST_OFFICER | IST            |            21.2 |             9.3 |                   30.5 |                 1827 |             4173 | OK                |
+|             4 | Kerem Doğan     | FIRST_OFFICER | IST            |             9.3 |            21.2 |                   30.4 |                 1825 |             4175 | OK                |
+|             5 | Ece Korkmaz     | FIRST_OFFICER | IST            |            27.7 |             0.0 |                   27.7 |                 1663 |             4337 | OK                |
+|             6 | Merve Avci      | FIRST_OFFICER | IST            |            26.3 |             0.0 |                   26.3 |                 1580 |             4420 | OK                |
+|             6 | Taylan Yıldız   | FIRST_OFFICER | IST            |            26.3 |             0.0 |                   26.3 |                 1580 |             4420 | OK                |
+|             8 | Mert Korkmaz    | FIRST_OFFICER | IST            |            26.2 |             0.0 |                   26.2 |                 1574 |             4426 | OK                |
+|             9 | Batu Avci       | FIRST_OFFICER | IST            |            21.2 |             0.0 |                   21.2 |                 1274 |             4726 | OK                |
+|            10 | Emre Ateş       | FIRST_OFFICER | IST            |            21.2 |             0.0 |                   21.2 |                 1272 |             4728 | OK                |
++---------------+-----------------+---------------+----------------+-----------------+-----------------+------------------------+----------------------+------------------+-------------------+
++------------+---------+----------------+---------+-------------------------+-------------+---------------------------+-----------------------+-------------------------+
+| worst_rank | route   | aircraft_class | flights | avg_departure_delay_min | on_time_pct | worst_departure_delay_min | avg_arrival_delay_min | late_after_late_inbound |
++------------+---------+----------------+---------+-------------------------+-------------+---------------------------+-----------------------+-------------------------+
+|          1 | IST-LHR | NARROW_BODY    |       1 |                    52.0 |         0.0 |                        52 |                  58.0 |                       0 |
+|          2 | IST-DXB | WIDE_BODY      |       1 |                    51.0 |         0.0 |                        51 |                  58.0 |                       0 |
+|          3 | FRA-IST | NARROW_BODY    |       2 |                    48.0 |         0.0 |                        74 |                  49.5 |                       0 |
+|          4 | IST-ESB | NARROW_BODY    |       3 |                    29.3 |        66.7 |                        68 |                  29.7 |                       0 |
+|          5 | FRA-IST | CARGO          |       1 |                    28.0 |         0.0 |                        28 |                  31.0 |                       0 |
+|          6 | ESB-IST | NARROW_BODY    |       3 |                    23.3 |        33.3 |                        53 |                  25.3 |                       1 |
+|          7 | ADB-IST | NARROW_BODY    |       2 |                    20.5 |        50.0 |                        26 |                  17.0 |                       0 |
+|          8 | ADB-SAW | NARROW_BODY    |       2 |                    17.0 |        50.0 |                        32 |                  18.0 |                       0 |
+|          9 | IST-FRA | CARGO          |       1 |                    14.0 |       100.0 |                        14 |                  15.0 |                       0 |
+|         10 | IST-JFK | WIDE_BODY      |       2 |                    13.5 |        50.0 |                        20 |                  17.0 |                       0 |
+|         11 | LHR-IST | NARROW_BODY    |       1 |                    12.0 |       100.0 |                        12 |                  12.0 |                       0 |
+|         12 | SAW-AYT | NARROW_BODY    |       1 |                     9.0 |       100.0 |                         9 |                   8.0 |                       0 |
+|         13 | IST-NRT | WIDE_BODY      |       2 |                     7.0 |       100.0 |                        14 |                   7.5 |                       0 |
+|         14 | IST-FRA | NARROW_BODY    |       2 |                     6.0 |       100.0 |                        12 |                   6.0 |                       0 |
+|         14 | JFK-IST | WIDE_BODY      |       2 |                     6.0 |       100.0 |                        12 |                   5.5 |                       0 |
+|         16 | NRT-IST | WIDE_BODY      |       2 |                     3.0 |       100.0 |                         6 |                   4.5 |                       0 |
+|         17 | IST-ADB | NARROW_BODY    |       2 |                     2.5 |       100.0 |                         5 |                  10.0 |                       0 |
+|         18 | AYT-SAW | NARROW_BODY    |       1 |                     2.0 |       100.0 |                         2 |                  -6.0 |                       0 |
+|         18 | AYT-IST | NARROW_BODY    |       1 |                     2.0 |       100.0 |                         2 |                   2.0 |                       0 |
+|         20 | DXB-IST | WIDE_BODY      |       1 |                     0.0 |       100.0 |                         0 |                  -7.0 |                       0 |
+|         20 | IST-AYT | NARROW_BODY    |       1 |                     0.0 |       100.0 |                         0 |                   9.0 |                       0 |
+|         20 | SAW-ADB | NARROW_BODY    |       2 |                     0.0 |       100.0 |                         0 |                   6.5 |                       0 |
++------------+---------+----------------+---------+-------------------------+-------------+---------------------------+-----------------------+-------------------------+
++----------------+------------------+-------------------+-------------+--------+----------------+-----------------+------------------+---------------+---------------+
+| home_base_code | crew_role        | full_name         | crew_status | duties | duty_hours_28d | group_avg_hours | pct_vs_group_avg | load_quartile | fairness_flag |
++----------------+------------------+-------------------+-------------+--------+----------------+-----------------+------------------+---------------+---------------+
+| IST            | CABIN_CHIEF      | Eren Uysal        | ACTIVE      |      3 |           18.8 |            14.3 |               31 |             4 | BALANCED      |
+| IST            | CABIN_CHIEF      | Kaan Kalkan       | ACTIVE      |      3 |           15.4 |            14.3 |                8 |             3 | BALANCED      |
+| IST            | CABIN_CHIEF      | Merve Duman       | ACTIVE      |      3 |           14.2 |            14.3 |               -1 |             2 | BALANCED      |
+| IST            | CABIN_CHIEF      | Özge Uysal        | ACTIVE      |      1 |            8.8 |            14.3 |              -38 |             1 | BALANCED      |
+| IST            | CABIN_CREW       | Seda Aksoy        | STANDBY     |      6 |           54.0 |            38.9 |               39 |             4 | BALANCED      |
+| IST            | CABIN_CREW       | Gamze Polat       | SICK        |      6 |           51.0 |            38.9 |               31 |             4 | BALANCED      |
+| IST            | CABIN_CREW       | Ozan Tuncer       | ACTIVE      |      8 |           46.0 |            38.9 |               18 |             4 | BALANCED      |
+| IST            | CABIN_CREW       | Nihan Yıldız      | ACTIVE      |      5 |           43.8 |            38.9 |               13 |             3 | BALANCED      |
+| IST            | CABIN_CREW       | Ece Taş           | ACTIVE      |      5 |           42.5 |            38.9 |                9 |             3 | BALANCED      |
+| IST            | CABIN_CREW       | Yusuf Kara        | ACTIVE      |      5 |           42.3 |            38.9 |                9 |             3 | BALANCED      |
+| IST            | CABIN_CREW       | Lale Sezer        | ACTIVE      |      4 |           37.8 |            38.9 |               -3 |             2 | BALANCED      |
+| IST            | CABIN_CREW       | Efe Ateş          | ACTIVE      |      4 |           37.8 |            38.9 |               -3 |             2 | BALANCED      |
+| IST            | CABIN_CREW       | Kaan Yaman        | STANDBY     |      4 |           37.8 |            38.9 |               -3 |             2 | BALANCED      |
+| IST            | CABIN_CREW       | Arda Kılıç        | ACTIVE      |      4 |           34.0 |            38.9 |              -13 |             2 | BALANCED      |
+| IST            | CABIN_CREW       | Nazlı Yıldız      | ACTIVE      |      2 |           29.3 |            38.9 |              -25 |             1 | BALANCED      |
+| IST            | CABIN_CREW       | Tuğba Arslan      | ACTIVE      |      2 |           29.3 |            38.9 |              -25 |             1 | BALANCED      |
+| IST            | CABIN_CREW       | Levent Duman      | ACTIVE      |      5 |           29.3 |            38.9 |              -25 |             1 | BALANCED      |
+| IST            | CABIN_CREW       | Mustafa Kılıç     | ACTIVE      |      2 |           29.3 |            38.9 |              -25 |             1 | BALANCED      |
+| IST            | CAPTAIN          | Hande Sezer       | ACTIVE      |      8 |          106.8 |            15.5 |              589 |             4 | OVERLOADED    |
+| IST            | CAPTAIN          | Mustafa Koç       | ACTIVE      |      2 |           13.7 |            15.5 |              -12 |             4 | BALANCED      |
+| IST            | CAPTAIN          | Aslı Ekinci       | ACTIVE      |      2 |           12.3 |            15.5 |              -21 |             4 | BALANCED      |
+| IST            | CAPTAIN          | Nazlı Avci        | ACTIVE      |      2 |           10.8 |            15.5 |              -30 |             3 | BALANCED      |
+| IST            | CAPTAIN          | Nazlı Uçar        | ACTIVE      |      2 |            9.5 |            15.5 |              -39 |             3 | BALANCED      |
+| IST            | CAPTAIN          | Yasemin Polat     | ACTIVE      |      2 |            9.3 |            15.5 |              -40 |             3 | BALANCED      |
+| IST            | CAPTAIN          | Arda Taş          | ACTIVE      |      1 |            9.2 |            15.5 |              -41 |             2 | BALANCED      |
+| IST            | CAPTAIN          | Tuğba Koç         | ACTIVE      |      1 |            8.8 |            15.5 |              -43 |             2 | BALANCED      |
+| IST            | CAPTAIN          | Batu Bulut        | ACTIVE      |      1 |            5.2 |            15.5 |              -66 |             2 | UNDERUSED     |
+| IST            | CAPTAIN          | Selin Uysal       | STANDBY     |      0 |            0.0 |            15.5 |             -100 |             1 | UNUSED        |
+| IST            | CAPTAIN          | Seda Kılıç        | ACTIVE      |      0 |            0.0 |            15.5 |             -100 |             1 | UNUSED        |
+| IST            | CAPTAIN          | Sibel Acar        | ACTIVE      |      0 |            0.0 |            15.5 |             -100 |             1 | UNUSED        |
+| IST            | FIRST_OFFICER    | Ece Korkmaz       | ACTIVE      |      3 |           33.3 |            18.9 |               76 |             4 | OVERLOADED    |
+| IST            | FIRST_OFFICER    | Taylan Yıldız     | ACTIVE      |      2 |           29.3 |            18.9 |               55 |             4 | OVERLOADED    |
+| IST            | FIRST_OFFICER    | Mert Korkmaz      | ACTIVE      |      2 |           29.3 |            18.9 |               55 |             4 | OVERLOADED    |
+| IST            | FIRST_OFFICER    | İrem Çetin        | ACTIVE      |      2 |           29.3 |            18.9 |               55 |             3 | OVERLOADED    |
+| IST            | FIRST_OFFICER    | Merve Avci        | ACTIVE      |      2 |           29.3 |            18.9 |               55 |             3 | OVERLOADED    |
+| IST            | FIRST_OFFICER    | Batu Avci         | ACTIVE      |      2 |           24.2 |            18.9 |               28 |             2 | BALANCED      |
+| IST            | FIRST_OFFICER    | Emre Ateş         | ACTIVE      |      2 |           24.2 |            18.9 |               28 |             3 | BALANCED      |
+| IST            | FIRST_OFFICER    | Tolga Kılıç       | ACTIVE      |      2 |           24.2 |            18.9 |               28 |             3 | BALANCED      |
+| IST            | FIRST_OFFICER    | Nihan Erdoğan     | ACTIVE      |      2 |           13.5 |            18.9 |              -29 |             2 | BALANCED      |
+| IST            | FIRST_OFFICER    | Kerem Doğan       | ACTIVE      |      2 |           12.3 |            18.9 |              -35 |             2 | BALANCED      |
+| IST            | FIRST_OFFICER    | Emre Şimşek       | ACTIVE      |      2 |           10.8 |            18.9 |              -43 |             2 | BALANCED      |
+| IST            | FIRST_OFFICER    | Nihan Özkan       | ACTIVE      |      2 |            9.3 |            18.9 |              -51 |             1 | UNDERUSED     |
+| IST            | FIRST_OFFICER    | Okan Tuncer       | ACTIVE      |      1 |            5.2 |            18.9 |              -72 |             1 | UNDERUSED     |
+| IST            | FIRST_OFFICER    | Can Yilmaz        | STANDBY     |      1 |            4.8 |            18.9 |              -75 |             1 | UNDERUSED     |
+| IST            | FIRST_OFFICER    | Volkan Avci       | ACTIVE      |      1 |            4.8 |            18.9 |              -75 |             1 | UNDERUSED     |
+| IST            | HEAD_CABIN_CHIEF | Ayşe Taş          | ACTIVE      |      4 |           53.4 |            39.7 |               35 |             3 | BALANCED      |
+| IST            | HEAD_CABIN_CHIEF | Batu Kalkan       | ACTIVE      |      4 |           36.4 |            39.7 |               -8 |             2 | BALANCED      |
+| IST            | HEAD_CABIN_CHIEF | Canan Çetin       | ACTIVE      |      2 |           29.3 |            39.7 |              -26 |             1 | BALANCED      |
+| IST            | SENIOR_CABIN     | Eren Yıldırım     | ACTIVE      |      4 |           58.5 |            44.7 |               31 |             4 | BALANCED      |
+| IST            | SENIOR_CABIN     | Melis Ekinci      | ACTIVE      |      4 |           58.5 |            44.7 |               31 |             4 | BALANCED      |
+| IST            | SENIOR_CABIN     | Ece Aydın         | ACTIVE      |      4 |           53.4 |            44.7 |               19 |             3 | BALANCED      |
+| IST            | SENIOR_CABIN     | Ceren Yıldırım    | ACTIVE      |      4 |           48.3 |            44.7 |                8 |             3 | BALANCED      |
+| IST            | SENIOR_CABIN     | Gamze Şahin       | STANDBY     |      4 |           36.4 |            44.7 |              -19 |             2 | BALANCED      |
+| IST            | SENIOR_CABIN     | Levent Tuncer     | ACTIVE      |      4 |           36.4 |            44.7 |              -19 |             1 | BALANCED      |
+| IST            | SENIOR_CABIN     | Fatma Yıldırım    | ACTIVE      |      4 |           36.4 |            44.7 |              -19 |             2 | BALANCED      |
+| IST            | SENIOR_CABIN     | Yusuf Uysal       | ACTIVE      |      2 |           29.3 |            44.7 |              -34 |             1 | BALANCED      |
+| SAW            | CABIN_CHIEF      | Yasemin Çelik     | ACTIVE      |      2 |            9.3 |             7.2 |               29 |             2 | BALANCED      |
+| SAW            | CABIN_CHIEF      | Kerem Duman       | ACTIVE      |      1 |            5.1 |             7.2 |              -29 |             1 | BALANCED      |
+| SAW            | CABIN_CREW       | Kerem Koç         | ACTIVE      |      2 |            9.3 |             7.2 |               29 |             4 | BALANCED      |
+| SAW            | CABIN_CREW       | Ahmet Çakır       | ACTIVE      |      2 |            9.3 |             7.2 |               29 |             3 | BALANCED      |
+| SAW            | CABIN_CREW       | Cem Avci          | ACTIVE      |      2 |            9.3 |             7.2 |               29 |             2 | BALANCED      |
+| SAW            | CABIN_CREW       | Okan Keskin       | ACTIVE      |      1 |            5.1 |             7.2 |              -29 |             2 | BALANCED      |
+| SAW            | CABIN_CREW       | İlknur Karaca     | ACTIVE      |      1 |            5.1 |             7.2 |              -29 |             1 | BALANCED      |
+| SAW            | CABIN_CREW       | Mehmet Aydın      | STANDBY     |      1 |            5.1 |             7.2 |              -29 |             1 | BALANCED      |
+| SAW            | CAPTAIN          | Mehmet Şahin      | ACTIVE      |      1 |            5.1 |             4.8 |                6 |             3 | BALANCED      |
+| SAW            | CAPTAIN          | Büşra Kalkan      | ACTIVE      |      1 |            4.7 |             4.8 |               -2 |             1 | BALANCED      |
+| SAW            | CAPTAIN          | Alper Kılıç       | ACTIVE      |      1 |            4.7 |             4.8 |               -2 |             2 | BALANCED      |
+| SAW            | FIRST_OFFICER    | Nevin Uçar        | SICK        |      2 |            9.3 |             7.7 |               21 |             3 | BALANCED      |
+| SAW            | FIRST_OFFICER    | Uğur Uysal        | ACTIVE      |      1 |            8.8 |             7.7 |               14 |             2 | BALANCED      |
+| SAW            | FIRST_OFFICER    | Ozan Arslan       | ACTIVE      |      1 |            5.1 |             7.7 |              -34 |             1 | BALANCED      |
++----------------+------------------+-------------------+-------------+--------+----------------+-----------------+------------------+---------------+---------------+
++----------+----------------------+--------------+---------------+----------------+------------------+------------------+------------+------------+----------------+--------------+---------------------+-----------------+
+| priority | reason               | full_name    | crew_role     | home_base_code | certificate_type | aircraft         | issued_on  | expires_on | days_to_expiry | cert_state   | rostered_flights_7d | flights_blocked |
++----------+----------------------+--------------+---------------+----------------+------------------+------------------+------------+------------+----------------+--------------+---------------------+-----------------+
+|        1 | Blocks rostering     | Batu Bulut   | CAPTAIN       | IST            | TYPE_RATING      | Airbus A320neo   | 2026-06-08 | 2026-12-08 |             -5 | EXPIRED      |                   0 |               0 |
+|        2 | Blocks rostering     | Levent Duman | CABIN_CREW    | IST            | MEDICAL          | NULL             | 2026-06-10 | 2026-12-10 |             -3 | EXPIRED      |                   0 |               0 |
+|        3 | Blocks rostering     | Nazlı Uçar   | CAPTAIN       | IST            | SIMULATOR        | Airbus A321neo   | 2026-06-11 | 2026-12-11 |             -2 | EXPIRED      |                   0 |               0 |
+|        4 | Blocks rostering     | Okan Tuncer  | FIRST_OFFICER | IST            | TYPE_RATING      | Airbus A321neo   | 2026-11-03 | 2027-05-03 |            141 | FROZEN       |                   0 |               0 |
+|        5 | Renew within 30 days | Kerem Doğan  | FIRST_OFFICER | IST            | MEDICAL          | NULL             | 2026-06-25 | 2026-12-25 |             12 | EXPIRING_30D |                   2 |               0 |
+|        6 | Renew within 30 days | Ozan Tuncer  | CABIN_CREW    | IST            | CRM              | NULL             | 2026-01-02 | 2027-01-02 |             20 | EXPIRING_30D |                   2 |               0 |
+|        7 | Renew within 45 days | İrem Çetin   | FIRST_OFFICER | IST            | TYPE_RATING      | Boeing 777-300ER | 2026-07-27 | 2027-01-27 |             45 | VALID        |                   0 |               0 |
+|        7 | Renew within 45 days | Nazlı Avci   | CAPTAIN       | IST            | TYPE_RATING      | Airbus A321neo   | 2026-07-27 | 2027-01-27 |             45 | VALID        |                   0 |               0 |
+|        7 | Renew within 45 days | Uğur Uysal   | FIRST_OFFICER | SAW            | SIMULATOR        | Airbus A321neo   | 2026-07-27 | 2027-01-27 |             45 | VALID        |                   0 |               0 |
++----------+----------------------+--------------+---------------+----------------+------------------+------------------+------------+------------+----------------+--------------+---------------------+-----------------+
++---------------+---------------------+----------------+---------------+---------------------+---------------------+------------------+------------------+------------------------+---------------------+---------------------------+--------------------------------+-----------------------------+---------------------------+
+| flight_number | departure_utc       | released_crew  | crew_role     | reported_sick_at    | released_at         | replacement_crew | replacement_kind | replacement_status_now | replaced_at         | minutes_report_to_release | minutes_release_to_replacement | hours_left_before_departure | br08_status               |
++---------------+---------------------+----------------+---------------+---------------------+---------------------+------------------+------------------+------------------------+---------------------+---------------------------+--------------------------------+-----------------------------+---------------------------+
+| CL1980        | 2026-12-03 06:30:00 | Nihan Yıldız   | CABIN_CREW    | 2026-12-01 06:10:00 | 2026-12-01 06:40:00 | Ozan Tuncer      | new              | CONFIRMED              | 2026-12-01 07:25:00 |                        30 |                             45 |                        47.1 | REPLACED                  |
+| CL1981        | 2026-12-04 08:00:00 | Nihan Yıldız   | CABIN_CREW    | 2026-12-01 06:10:00 | 2026-12-01 06:40:00 | Ozan Tuncer      | new              | CONFIRMED              | 2026-12-01 07:25:00 |                        30 |                             45 |                        72.6 | REPLACED                  |
+| CL3120        | 2026-12-14 06:00:00 | Nevin Uçar     | FIRST_OFFICER | 2026-12-13 08:03:48 | 2026-12-13 08:33:48 | Ozan Arslan      | new              | CONFIRMED              | 2026-12-13 09:23:48 |                        30 |                             50 |                        20.6 | REPLACED                  |
+| CL3121        | 2026-12-14 08:00:00 | Nevin Uçar     | FIRST_OFFICER | 2026-12-13 08:03:48 | 2026-12-13 08:33:48 | Ozan Arslan      | new              | CONFIRMED              | 2026-12-13 09:23:48 |                        30 |                             50 |                        22.6 | REPLACED                  |
+| CL2310        | 2026-12-15 06:00:00 | Gamze Polat    | CABIN_CREW    | 2026-12-13 08:03:48 | 2026-12-13 08:33:48 | NULL             | NULL             | NULL                   | NULL                |                        30 |                           NULL |                        42.9 | OPEN - inside 72 h window |
+| CL2311        | 2026-12-15 08:05:00 | Gamze Polat    | CABIN_CREW    | 2026-12-13 08:03:48 | 2026-12-13 08:33:48 | NULL             | NULL             | NULL                   | NULL                |                        30 |                           NULL |                        45.0 | OPEN - inside 72 h window |
++---------------+---------------------+----------------+---------------+---------------------+---------------------+------------------+------------------+------------------------+---------------------+---------------------------+--------------------------------+-----------------------------+---------------------------+
++------------+-----------+------+------------+---------------+-------------------+----------------------+------------------------+------------------+
+| day        | weekday   | base | departures | crew_rostered | free_standby_crew | open_released_duties | departures_per_standby | coverage         |
++------------+-----------+------+------------+---------------+-------------------+----------------------+------------------------+------------------+
+| 2026-12-13 | Sunday    | IST  |          0 |             0 |                 5 |                    0 |                    0.0 | no departures    |
+| 2026-12-13 | Sunday    | SAW  |          0 |             0 |                 1 |                    0 |                    0.0 | no departures    |
+| 2026-12-14 | Monday    | IST  |          1 |             6 |                 5 |                    0 |                    0.2 | covered          |
+| 2026-12-14 | Monday    | SAW  |          1 |             6 |                 1 |                    0 |                    1.0 | covered          |
+| 2026-12-15 | Tuesday   | IST  |          2 |             8 |                 5 |                    1 |                    0.4 | covered          |
+| 2026-12-15 | Tuesday   | SAW  |          0 |             0 |                 1 |                    0 |                    0.0 | no departures    |
+| 2026-12-16 | Wednesday | IST  |          4 |            15 |                 2 |                    0 |                    2.0 | covered          |
+| 2026-12-16 | Wednesday | SAW  |          0 |             0 |                 0 |                    0 |                   NULL | no departures    |
+| 2026-12-17 | Thursday  | IST  |          2 |            14 |                 2 |                    0 |                    1.0 | covered          |
+| 2026-12-17 | Thursday  | SAW  |          0 |             0 |                 0 |                    0 |                   NULL | no departures    |
+| 2026-12-18 | Friday    | IST  |          0 |             0 |                 2 |                    0 |                    0.0 | no departures    |
+| 2026-12-18 | Friday    | SAW  |          1 |             0 |                 0 |                    0 |                   NULL | NO STANDBY COVER |
+| 2026-12-19 | Saturday  | IST  |          2 |             0 |                 0 |                    0 |                   NULL | NO STANDBY COVER |
+| 2026-12-19 | Saturday  | SAW  |          0 |             0 |                 0 |                    0 |                   NULL | no departures    |
++------------+-----------+------+------------+---------------+-------------------+----------------------+------------------------+------------------+

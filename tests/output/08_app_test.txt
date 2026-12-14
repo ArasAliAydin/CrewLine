@@ -1,0 +1,59 @@
+[PASS] Page load: no SQL error
+        expected: 0 errors; operator, crew, flight and aircraft pickers filled
+        actual:   0 errors []; operators 6, crew 72, flights 24, aircraft 6
+[PASS] Assign / Release buttons enabled
+        expected: both enabled
+        actual:   assign disabled=False, release disabled=False
+[PASS] Dashboard metrics
+        expected: Under-crewed upcoming flights = v_dashboard_kpis.understaffed_flights
+        actual:   {'Flights': '62', 'Under-Crewed Upcoming Flights': '12', 'Unreplaced Releases (BR-08)': '2', 'Audit Sequence Gaps': '0'} vs KPI 12
+[PASS] BR-05 table: pilots only, flown legs, actual times
+        expected: Hande Sezer 5700 min = 95.0 h AT RISK at the top; no cabin crew
+        actual:   ['Hande Sezer', Decimal('5700'), Decimal('95.0'), 'AT RISK'], rows 10
+[PASS] Assign valid crew (Mustafa Koç -> CL2310, day +6)
+        expected: success + result ASSIGNED
+        actual:   [('success', 'sp_assign_crew completed and committed.')]; table [[{'assignment_id': 357, 'duty_id': 256, 'result': 'ASSIGNED'}]]
+[PASS] Assign overlapping flight (CL2140 same morning)
+        expected: error with 'Overlapping assignment'
+        actual:   [('error', 'Business Rule / Audit Guard Blocked Action (SQLSTATE 45000): Overlapping assignment: crew member is already on a flight at that time')]
+[PASS] Assign Hande Sezer to CL001 (BR-05 / other rule)
+        expected: error shown with a BR- message, no crash
+        actual:   [('error', 'Business Rule / Audit Guard Blocked Action (SQLSTATE 45000): BR-05: with this flight a 30-day window reaches 106 h 00 min (limit 100 h)')]
+[PASS] Assign as an OFFICER operator (crew who passes every other rule)
+        expected: BR-10 error, nothing written
+        actual:   Lale Sezer: [('error', 'Business Rule / Audit Guard Blocked Action (SQLSTATE 45000): BR-10: only a SCHEDULER may change rosters')]; rows written 0
+[PASS] Assign Lale Sezer with an empty reason
+        expected: error 3819 (CHECK on the audit reason), transaction rolled back
+        actual:   [('error', "Data Rule Violated (MySQL 3819): a CHECK constraint rejected the value. (Check constraint 'ck_aal_reason' is violated.)")]; assignments 357 -> 357
+[PASS] Same assignment by a SCHEDULER with a reason
+        expected: success, ASSIGNED
+        actual:   [('success', 'sp_assign_crew completed and committed.')]
+[PASS] Release #261 (Tuğba Arslan, CL2140 outbound day +1)
+        expected: success, row RELEASED, follow-up warning about BR-06
+        actual:   [('success', 'sp_release_crew completed and committed.'), ('warning', 'Follow-Up: Check BR-06: the next leg CL2141 departs from ESB; release or re-plan it, or approve a positioning')]; db status RELEASED
+[PASS] Trigger Error 1062 (Duplicate)
+        expected: error 1062, Flights unchanged
+        actual:   [('error', "Duplicate Entry (MySQL 1062): A record with this unique key already exists. Please check existing records before retrying. (Duplicate entry 'CL001-2026-11-17 10:00:00' for key 'Flights.uq_flights_number_dep')")]; flights 62 -> 62
+[PASS] Trigger Error 1451 (Parent FK Delete)
+        expected: error 1451, Flights unchanged
+        actual:   [('error', 'Delete / Update Blocked (MySQL 1451): This parent record is referenced by active flights, duties, assignments, or audit entries (ON DELETE RESTRICT).')]; flights 62 -> 62
+[PASS] Trigger Error 1452 (Missing Child FK)
+        expected: error 1452, Flights unchanged
+        actual:   [('error', 'Invalid Foreign Key Reference (MySQL 1452): One or more referenced IDs (flight, crew member, aircraft type, airport, or duty owner) do not match.')]; flights 62 -> 62
+[PASS] Create flight CL9901 with aircraft #3
+        expected: success, row stored with aircraft_type_id 3
+        actual:   [('success', 'Change committed to live MySQL database.')]; [(65, 3)]
+[PASS] Delete without confirmation
+        expected: Delete button disabled
+        actual:   disabled=True
+[PASS] Delete CL9901 after confirming
+        expected: success, row gone
+        actual:   [('success', 'Change committed to live MySQL database.')]; [(0,)]
+[PASS] Audit tab: masked users + latest audit rows
+        expected: both tables filled; latest audit row is the RELEASE above
+        actual:   masked rows 30; audit top [np.int64(403), 'RELEASE', 'Crew release']
+[PASS] Audit numbering after all actions
+        expected: 0 gaps
+        actual:   0
+
+19 of 19 checks passed

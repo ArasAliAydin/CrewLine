@@ -1,0 +1,60 @@
+400 requests from 12 concurrent workers (seed 7):
+  assign  rule rejection (1644)         299
+  assign  success                        30
+  release rule rejection (1644)          21
+  release success                        50
+  totals: 80 success, 320 business-rule rejections, 0 technical errors (deadlock 1213, lock wait 1205, other)
+
+Validation                                                          before  after
+  overlapping legs of one person                                       0     0
+  over-crewed flights (any role)                                       0     0
+  rest failures (BR-04, v_crew_rest_gaps)                              0     0
+  continuity breaks NOT explained by a release (BR-06)                 0     0
+  continuity gaps left by a release (follow-up for the scheduler)      0     8
+  30-day windows over 100 h (BR-05)                                    0     0
+  gaps in audit_no                                                     0     0
+  assignments without an audit row                                     0     0
+  released assignments without a RELEASE audit row                     0     0
+  duty periods without any assignment                                  0     0
+  planned duties whose legs are all released                           0     0
+
+400 requests from 12 concurrent workers (seed 11):
+  assign  rule rejection (1644)         333
+  assign  success                        20
+  release rule rejection (1644)           8
+  release success                        39
+  totals: 59 success, 341 business-rule rejections, 0 technical errors (deadlock 1213, lock wait 1205, other)
+
+Validation                                                          before  after
+  overlapping legs of one person                                       0     0
+  over-crewed flights (any role)                                       0     0
+  rest failures (BR-04, v_crew_rest_gaps)                              0     0
+  continuity breaks NOT explained by a release (BR-06)                 0     0
+  continuity gaps left by a release (follow-up for the scheduler)      0    15
+  30-day windows over 100 h (BR-05)                                    0     0
+  gaps in audit_no                                                     0     0
+  assignments without an audit row                                     0     0
+  released assignments without a RELEASE audit row                     0     0
+  duty periods without any assignment                                  0     0
+  planned duties whose legs are all released                           0     0
+
+400 requests from 12 concurrent workers (seed 23):
+  assign  rule rejection (1644)         319
+  assign  success                        22
+  release rule rejection (1644)          13
+  release success                        46
+  totals: 68 success, 332 business-rule rejections, 0 technical errors (deadlock 1213, lock wait 1205, other)
+
+Validation                                                          before  after
+  overlapping legs of one person                                       0     0
+  over-crewed flights (any role)                                       0     0
+  rest failures (BR-04, v_crew_rest_gaps)                              0     0
+  continuity breaks NOT explained by a release (BR-06)                 0     0
+  continuity gaps left by a release (follow-up for the scheduler)      0    17
+  30-day windows over 100 h (BR-05)                                    0     0
+  gaps in audit_no                                                     0     0
+  assignments without an audit row                                     0     0
+  released assignments without a RELEASE audit row                     0     0
+  duty periods without any assignment                                  0     0
+  planned duties whose legs are all released                           0     0
+

@@ -1,0 +1,35 @@
+Order: 01 -> 01b -> 02 -> 03 -> 04 (all with Safe Updates ON): load logs below are empty when clean
+-- 01_schema_ddl.sql: 0 errors/warnings
+-- 01b_roles_grants.sql: 0 errors/warnings
+-- 02_data_seed.sql: 0 errors/warnings
+-- 04_concurrency_control.sql: 0 errors/warnings
+
+C3: oldest / newest seeded audit time and a back-dating attempt by the application
++---------------------+---------------------+
+| oldest              | newest              |
++---------------------+---------------------+
+| 2026-11-03 09:00:00 | 2026-12-13 09:23:49 |
++---------------------+---------------------+
++------------------------+
+| stored_time_of_attempt |
++------------------------+
+| 2026-12-13 11:03:49    |
++------------------------+
+C1: account with role crewline_scheduler
+direct INSERT:
+ERROR 1142 (42000) at line 1: INSERT command denied to user 'demo_scheduler'@'localhost' for table 'CrewAssignments'
+CALL sp_assign_crew:
+assignment_id	duty_id	result
+357	256	ASSIGNED
+
+C2: the DD's freeze and anonymisation procedures with Safe Updates ON (as root)
++------------------+
+| users_anonymized |
++------------------+
+|                1 |
++------------------+
++--------------------------+---------------+---------------------------+
+| safe_updates_after_calls | frozen_by_job | crew_with_expired_medical |
++--------------------------+---------------+---------------------------+
+|                        1 |             3 | UNAVAILABLE               |
++--------------------------+---------------+---------------------------+

@@ -1,0 +1,127 @@
+CrewLine AID acceptance tests  (2026-12-13 14:03:39 +03)
+
+[PASS] T0  Server version and session setting
+        expected: MySQL 8.0.x, sql_safe_updates = 1
+        actual:   8.0.46-0ubuntu0.24.04.6, sql_safe_updates = 1
+
+[PASS] T1  01 -> 01b -> 02 -> 03 -> 04 on an empty server, Safe Updates ON
+        expected: no error, no warning
+        actual:   no error, no warning
+
+[PASS] T1b  Seed counts (users / flights / duties / assignments / certificates / assignment audits / certificate audits)
+        expected: as in the report
+        actual:   79 / 62 / 255 / 356 / 365 / 400 / 367
+
+[PASS] T2a  No flight leg has more crew than BR-01/02 require
+        expected: 0
+        actual:   0
+
+[PASS] T2b  Every flown leg exactly crewed
+        expected: 0 flown legs short
+        actual:   0
+
+[PASS] T2c  CL002 (JFK-IST, 10 h 10 min) first officers
+        expected: flown: req 2 have 2 (x2); day +5: req 2 have 1 (open seat)
+        actual:   2026-11-19 req 2 have 2; 2026-12-03 req 2 have 2; 2026-12-18 req 2 have 1
+
+[PASS] T2d  No certificate used on a flight before it was first issued (renewals checked via CertificateAuditLogs)
+        expected: 0
+        actual:   0
+
+[PASS] T2e  Seed rest and continuity (DD's v_crew_rest_gaps)
+        expected: 0 rest / 0 continuity failures
+        actual:   0 rest / 0 continuity failures, shortest rest 10.80 h
+
+[PASS] T3a  BR-05 fixture: ten 594-min legs (5,940 min) through sp_assign_crew (A320neo captain, IST-DXB-IST)
+        expected: 10 x OK
+        actual:   10 x OK
+
+[PASS] T3b  BR-05: + 61 min = 6,001 min in 30 days
+        expected: rejected (BR-05, 100 h 01 min)
+        actual:   ERROR: BR-05: with this flight a 30-day window reaches 100 h 01 min (limit 100 h)
+
+[PASS] T3c  BR-05: + 60 min = exactly 6,000 min
+        expected: accepted
+        actual:   OK
+
+[PASS] T4  BR-05: 2 h leg inserted before an existing later leg (captain at 95 h)
+        expected: rejected: the window ending at the later leg exceeds 100 h (a check of only the window ending at the new flight would see 97.00 h and accept)
+        actual:   later leg OK; insert ERROR: BR-05: with this flight a 30-day window reaches 101 h 00 min (limit 100 h)
+
+[PASS] T5a  BR-04: 599 min (9 h 59 min) between duties
+        expected: rejected (BR-04)
+        actual:   ERROR: BR-04: only 9 h 59 min rest since the previous duty, 10 h 00 min required
+
+[PASS] T5b  BR-04: 600 min (10 h 00 min) between duties
+        expected: accepted
+        actual:   OK
+
+[PASS] T5c  BR-04 against the NEXT duty: later duty rostered first, earlier separate duty ends 599 min before it
+        expected: rejected (BR-04, 9 h 59 min before the next duty)
+        actual:   next duty OK; ERROR: BR-04: only 9 h 59 min rest before the next rostered duty, 10 h 00 min required
+
+[PASS] T5d  BR-04 against the NEXT duty: earlier separate duty ends exactly 600 min before it
+        expected: accepted, two separate duties
+        actual:   OK; 2 duties
+
+[PASS] T5e  Round trip in one duty, return leg rostered first (1 h turnaround)
+        expected: accepted, one duty 08:00-13:30 (no rest needed inside a duty)
+        actual:   return OK; outbound OK: 373	271	ASSIGNED; 1 duty, 08:00-13:30
+
+[PASS] T5f  Round trip in one duty, outbound rostered first
+        expected: accepted, one duty 08:00-13:30
+        actual:   outbound OK; return OK: 375	272	ASSIGNED; 1 duty, 08:00-13:30
+
+[PASS] T12  BR-01: first officers by block time at the 600 / 601 min boundary
+        expected: TQ600 600 min: 1 FO; TQ601 601 min: 2 FO
+        actual:   TQ600 600 min: 1 FO; TQ601 601 min: 2 FO
+
+[PASS] T13  Q1: BR-05 status decided on whole minutes (6,000 / 6,001 min)
+        expected: 6000 min = 100.0 h -> AT RISK; 6001 min = 100.0 h -> VIOLATION
+        actual:   6000 min = 100.0 h -> AT RISK (>= 85 h); 6001 min = 100.0 h -> VIOLATION
+
+[PASS] T14  Q4: per-flight check of an equivalent certificate (issued by departure, valid until arrival)
+        expected: (a) new medical from CL002's date: Blocks a rostered flight, 1 of 2; (b) new medical from today: Superseded, 0 of 2
+        actual:   (a) Blocks a rostered flight, 1 of 2 flights blocked; (b) Superseded by a usable certificate, 0 of 2 flights blocked
+
+[PASS] T6a  BR-03: medical issued after the flight date (still 'usable' in the view)
+        expected: rejected (BR-03 MEDICAL)
+        actual:   ERROR: BR-03: no usable MEDICAL certificate (missing, expired or frozen)
+
+[PASS] T6b  Same assignment after the issue date is restored
+        expected: accepted
+        actual:   OK
+
+[PASS] T7  Race: same captain, overlapping CL2140 / CL2310 on day +6
+        expected: A OK; B waits ~4 s on the Users lock, then 'Overlapping assignment'
+        actual:   A OK (5.0 s); B ERROR after 4.0 s: Overlapping assignment: crew member is already on a flight a
+
+[PASS] T8  Race: two first officers for the last FO seat of CL001 (day +3)
+        expected: one OK, one 'already has enough crew with role FIRST_OFFICER'; seat filled 2 of 2
+        actual:   A OK, B ERROR (BR-01/BR-02: the flight already has enough crew wi); FO 2 of 2
+
+[PASS] T9  Rollback: all checks pass, the audit row fails at the last step (empty reason)
+        expected: error 3819; duties/assignments/audit rows unchanged; no audit_no gap
+        actual:   ERROR: Check constraint 'ck_aal_reason' is violated.; before 275/378/422, after 275/378/422; gaps 0
+
+[PASS] T10a  Release of the outbound leg only (CL2140, day +1)
+        expected: return leg unchanged (not released, no positioning approved), duty stays PLANNED, follow_up names the BR-06 issue
+        actual:   OK; return leg CONFIRMED, positioning 0; duty PLANNED; follow_up: Check BR-06: the next leg CL2141 departs from ESB; release or re-plan 
+
+[PASS] T10b  Re-assigning the released person to the same flight (UNIQUE user+flight)
+        expected: accepted: the RELEASED row is re-activated, audit action UPDATE (no error 1062)
+        actual:   OK; ASSIGNED / last audit UPDATE
+
+[PASS] T11  Two schedulers release the two legs of one duty at the same moment
+        expected: both RELEASED; B waits on the Users lock; duty CANCELLED (not left PLANNED and empty)
+        actual:   A OK, B OK after 3.0 s; RELEASED,RELEASED / duty CANCELLED
+
+[PASS] T15a  Q5: assign A, release A, assign B, release B, assign C on one leg (CL2310, day +6)
+        expected: Lale Sezer -> Ece Taş (new, now RELEASED); Ece Taş -> Efe Ateş (new); no negative minutes
+        actual:   procedure calls OK/OK/OK/OK/OK; Lale Sezer -> Ece Taş (new, now RELEASED, 0 min); Ece Taş -> Efe Ateş (new, now ASSIGNED, 0 min)
+
+[PASS] T15b  Q5: re-activation counts as a replacement; confirmation UPDATEs do not
+        expected: T10b's person re-activated on CL2140 (released -> same person); seeded rows unchanged: 6 releases, 4 replaced, 2 open
+        actual:   re-activated: Tuğba Arslan -> Tuğba Arslan; seeded: 6 releases, 4 replaced, 2 open
+
+31 of 31 checks passed
